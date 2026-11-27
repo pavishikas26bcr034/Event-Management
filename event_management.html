@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventEase | Event Management</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;font-family:'DM Sans',sans-serif}
+:root{--ink:#202b3c;--muted:#6d7888;--primary:#5b4bdb;--secondary:#f58a55;--bg:#f6f7fb;--line:#e7e9f1}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:18px clamp(20px,5vw,75px);background:#20233b;color:white}
+header h2{font:700 23px 'Space Grotesk';letter-spacing:-.5px}header h2 span{color:#f5a16f}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{cursor:pointer;color:#e9e9f7;text-decoration:none;padding:9px 13px;border-radius:20px;font-size:14px}nav a:hover{background:#454665}
+.container{width:min(92%,1100px);margin:35px auto 50px}
+.hero{background:linear-gradient(125deg,#282b49,#5146bd 65%,#7264df);color:white;padding:clamp(32px,6vw,65px);border-radius:28px;position:relative;overflow:hidden}
+.hero:after{content:'✦';position:absolute;right:6%;top:5%;font-size:clamp(100px,20vw,230px);opacity:.1}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffd4bb;font-weight:700;margin-bottom:14px}
+.hero h1{font:700 clamp(32px,4.5vw,53px) 'Space Grotesk';max-width:650px;line-height:1.15;margin-bottom:16px}
+.hero p{max-width:620px;line-height:1.7;color:#e4e5f9;margin-bottom:24px}
+button{border:0;cursor:pointer;background:var(--primary);color:white;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 20px #3426a222}
+.hero button,.orange{background:var(--secondary);color:#29283c}.outline{background:white;color:var(--primary);border:1px solid #deddf9}
+.section{background:white;border:1px solid var(--line);padding:clamp(22px,4vw,34px);margin-top:25px;border-radius:22px;box-shadow:0 12px 30px #2529490a}
+.section h2{font:700 24px 'Space Grotesk';margin-bottom:18px}.section p{line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.event-card{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 10px 25px #2529490a}
+.event-banner{height:130px;background:linear-gradient(130deg,#5b4bdb,#9a8cf3);display:flex;align-items:center;justify-content:center;color:white;font-size:42px}
+.event-card:nth-child(3n+2) .event-banner{background:linear-gradient(130deg,#f58a55,#ffc18b)}.event-card:nth-child(3n+3) .event-banner{background:linear-gradient(130deg,#168b9a,#69c9ce)}
+.event-body{padding:19px}.event-body h3{font:700 19px 'Space Grotesk';margin-bottom:10px}.event-body p{color:var(--muted);font-size:14px;margin:7px 0}.event-body .description{min-height:48px}.tag{display:inline-block;background:#f0efff;color:#5145c9;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:10px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #dfe3ed;border-radius:12px;background:#fcfcfe;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #5b4bdb1b}label{font-weight:600;font-size:14px}
+.error{color:#c43c46;font-size:13px}.success{color:#16803c;margin:12px 0}
+.card{background:#f8f8ff;border:1px solid #e8e6ff;border-radius:15px;padding:18px;margin:12px 0}
+.hidden{display:none!important}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:15px 0}.toolbar input{max-width:350px;margin:0}
+table{width:100%;border-collapse:collapse;margin-top:15px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f7f7fc}
+footer{background:#20233b;color:#d9dcf0;text-align:center;padding:25px;margin-top:40px;line-height:1.8}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.container{margin:24px auto}.hero{padding:30px 23px;border-radius:20px}.section{padding:22px}table{font-size:12px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><h2>Event<span>Ease</span></h2><nav>
+<a onclick="showPage('home')">Home</a><a onclick="showPage('events')">Events</a><a onclick="showPage('myEvents')">My Bookings</a><a onclick="showPage('register')">Sign Up</a><a onclick="showPage('login')">Login</a><a onclick="showPage('admin')">Admin</a><a onclick="logout()">Logout</a>
+</nav></header>
+<div class="container">
+<section id="home" class="page">
+<div class="hero"><p class="eyebrow">Plan · Discover · Participate</p><h1>Make every event a memorable experience.</h1><p>Discover exciting events, reserve your spot and keep all your event details in one place. EventEase makes event registration simple.</p><button onclick="showPage('events')">Explore Events</button></div>
+<div class="section"><h2>Welcome to EventEase</h2><p>A simple event management platform to explore upcoming events, register online and keep track of your bookings.</p></div>
+<div class="section"><h2>Featured Events</h2><div id="featuredEvents" class="grid"></div><button class="outline" onclick="showPage('events')">View All Events</button></div>
+</section>
+<section id="events" class="page hidden"><div class="section"><h2>Explore Events</h2><p>Choose an event and reserve your place.</p><div class="toolbar"><input id="searchEvents" placeholder="Search events..." oninput="renderEvents()"></div><div id="eventsList" class="grid"></div></div></section>
+<section id="register" class="page hidden"><div class="section"><h2>Create Your Account</h2><form id="registerForm"><label>Full Name</label><input id="regName" required minlength="3" placeholder="Your name"><label>Email</label><input id="regEmail" type="email" required placeholder="name@example.com"><label>Phone Number</label><input id="regPhone" type="tel" required pattern="[6-9][0-9]{9}" placeholder="10-digit phone number"><label>Password</label><input id="regPassword" type="password" required minlength="6" placeholder="Create password"><p id="regMessage"></p><button type="submit">Create Account</button></form></div></section>
+<section id="login" class="page hidden"><div class="section"><h2>Login</h2><form id="loginForm"><label>Email</label><input id="loginEmail" type="email" required placeholder="Registered email"><label>Password</label><input id="loginPassword" type="password" required placeholder="Password"><p id="loginMessage"></p><button type="submit">Login</button></form></div></section>
+<section id="myEvents" class="page hidden"><div class="section"><h2>My Event Bookings</h2><div id="myBookings"></div></div></section>
+<section id="admin" class="page hidden"><div class="section"><h2>Admin · Manage Events</h2><p class="card">Demo admin access: username <b>admin</b>, password <b>admin123</b>. This is a browser-only demo, not secure authentication.</p><form id="adminLogin"><label>Admin username</label><input id="adminUser" required><label>Password</label><input id="adminPass" type="password" required><button type="submit">Access Admin</button></form><div id="adminPanel" class="hidden"><h3>Add an Event</h3><form id="eventForm"><label>Event Name</label><input id="eventName" required><label>Category</label><input id="eventCategory" required placeholder="Workshop, Music, Sports..."><label>Date</label><input id="eventDate" type="date" required><label>Venue</label><input id="eventVenue" required><label>Price (₹)</label><input id="eventPrice" type="number" min="0" value="0" required><label>Description</label><textarea id="eventDescription" rows="3" required></textarea><button type="submit">Add Event</button></form><h3>Current Events</h3><div id="adminEvents"></div><h3>Registrations</h3><div id="registrationTable"></div></div></div></section>
+</div>
+<footer><p>© 2026 EventEase · Event Management Website</p><p>Plan your event. Enjoy the experience.</p></footer>
+<script>
+const starterEvents=[
+{id:1,name:"Tech Innovation Summit",category:"Technology",date:"2026-12-15",venue:"KEC Auditorium",price:100,description:"Explore technology trends, student projects and innovation talks."},
+{id:2,name:"Creative Arts Festival",category:"Arts",date:"2026-12-20",venue:"Main Campus",price:50,description:"A celebration of music, art, dance and creativity."},
+{id:3,name:"Web Development Workshop",category:"Workshop",date:"2027-01-10",venue:"Computer Lab",price:0,description:"Learn the fundamentals of modern web development with hands-on activities."},
+{id:4,name:"Campus Sports Day",category:"Sports",date:"2027-01-18",venue:"College Grounds",price:75,description:"Join team games, friendly competitions and fun activities."}
+];
+const get=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def));
+const getEvents=()=>get("eventEaseEvents",starterEvents);
+const getUsers=()=>get("eventEaseUsers",[]);
+const getBookings=()=>get("eventEaseBookings",[]);
+const current=()=>localStorage.getItem("eventEaseCurrent");
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(page).classList.remove("hidden");if(page==="events")renderEvents();if(page==="myEvents")renderBookings();if(page==="home")renderFeatured();if(page==="admin")renderAdminEvents();}
+function eventCard(e){return `<article class="event-card"><div class="event-banner">✦</div><div class="event-body"><span class="tag">${escapeHtml(e.category)}</span><h3>${escapeHtml(e.name)}</h3><p class="description">${escapeHtml(e.description)}</p><p>📅 ${escapeHtml(e.date)}</p><p>📍 ${escapeHtml(e.venue)}</p><p><b>${e.price==0?"Free":"₹"+e.price}</b></p><button onclick="bookEvent(${e.id})">Register</button></div></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderEvents(){const list=getEvents(),term=(document.getElementById("searchEvents")?.value||"").toLowerCase();document.getElementById("eventsList").innerHTML=list.filter(e=>(e.name+" "+e.category+" "+e.venue).toLowerCase().includes(term)).map(eventCard).join("")||"<p>No matching events.</p>";}
+function renderFeatured(){document.getElementById("featuredEvents").innerHTML=getEvents().slice(0,3).map(eventCard).join("")||"<p>No events currently listed.</p>";}
+function bookEvent(id){if(!current()){alert("Please login or create an account to register for events.");showPage("login");return;}const event=getEvents().find(e=>e.id===id),bookings=getBookings();if(bookings.some(b=>b.email===current()&&b.eventId===id)){alert("You already registered for this event.");return;}bookings.push({email:current(),eventId:id,registeredAt:new Date().toLocaleString()});localStorage.setItem("eventEaseBookings",JSON.stringify(bookings));alert("Registration successful for "+event.name+"!");}
+function renderBookings(){const email=current();const div=document.getElementById("myBookings");if(!email){div.innerHTML="<p>Please login to see your bookings.</p>";return;}const rows=getBookings().filter(b=>b.email===email).map(b=>{const e=getEvents().find(e=>e.id===b.eventId);return e?`<div class="card"><h3>${escapeHtml(e.name)}</h3><p>📅 ${e.date} · 📍 ${escapeHtml(e.venue)}</p><p>Registered: ${escapeHtml(b.registeredAt)}</p></div>`:"";}).join("");div.innerHTML=rows||"<p>You haven't registered for any events yet.</p>";}
+document.getElementById("registerForm").addEventListener("submit",e=>{e.preventDefault();const name=regName.value.trim(),email=regEmail.value.trim().toLowerCase(),phone=regPhone.value.trim(),password=regPassword.value;const users=getUsers();if(users.some(u=>u.email===email)){regMessage.className="error";regMessage.textContent="This email is already registered.";return;}users.push({name,email,phone,password});localStorage.setItem("eventEaseUsers",JSON.stringify(users));regMessage.className="success";regMessage.textContent="Account created successfully. You can now login.";e.target.reset();});
+document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();const email=loginEmail.value.trim().toLowerCase(),password=loginPassword.value;const user=getUsers().find(u=>u.email===email&&u.password===password);if(!user){loginMessage.className="error";loginMessage.textContent="Incorrect email or password.";return;}localStorage.setItem("eventEaseCurrent",email);loginMessage.className="success";loginMessage.textContent="Welcome, "+user.name+"!";setTimeout(()=>showPage("events"),700);});
+document.getElementById("adminLogin").addEventListener("submit",e=>{e.preventDefault();if(adminUser.value==="admin"&&adminPass.value==="admin123"){adminPanel.classList.remove("hidden");renderAdminEvents();renderRegistrationTable();}else alert("Invalid demo admin credentials.");});
+document.getElementById("eventForm").addEventListener("submit",e=>{e.preventDefault();const list=getEvents();list.push({id:Date.now(),name:eventName.value.trim(),category:eventCategory.value.trim(),date:eventDate.value,venue:eventVenue.value.trim(),price:Number(eventPrice.value),description:eventDescription.value.trim()});localStorage.setItem("eventEaseEvents",JSON.stringify(list));e.target.reset();renderAdminEvents();renderEvents();renderFeatured();alert("Event added!");});
+function renderAdminEvents(){const box=document.getElementById("adminEvents");if(!box)return;box.innerHTML=getEvents().map(e=>`<div class="card"><b>${escapeHtml(e.name)}</b> · ${escapeHtml(e.date)} <button class="outline" onclick="deleteEvent(${e.id})">Delete</button></div>`).join("");}
+function deleteEvent(id){if(confirm("Delete this event?")){localStorage.setItem("eventEaseEvents",JSON.stringify(getEvents().filter(e=>e.id!==id)));localStorage.setItem("eventEaseBookings",JSON.stringify(getBookings().filter(b=>b.eventId!==id)));renderAdminEvents();renderRegistrationTable();renderEvents();renderFeatured();}}
+function renderRegistrationTable(){const box=document.getElementById("registrationTable");if(!box)return;const rows=getBookings().map(b=>{const user=getUsers().find(u=>u.email===b.email),ev=getEvents().find(e=>e.id===b.eventId);return user&&ev?`<tr><td>${escapeHtml(user.name)}</td><td>${escapeHtml(user.email)}</td><td>${escapeHtml(ev.name)}</td><td>${escapeHtml(b.registeredAt)}</td></tr>`:""}).join("");box.innerHTML=`<table><thead><tr><th>Name</th><th>Email</th><th>Event</th><th>Registration</th></tr></thead><tbody>${rows||"<tr><td colspan='4'>No registrations yet</td></tr>"}</tbody></table>`;}
+function logout(){localStorage.removeItem("eventEaseCurrent");alert("Logged out.");showPage("home");}
+renderFeatured();showPage("home");
+</script>
+</body>
+</html>
